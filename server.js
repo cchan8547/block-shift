@@ -9,6 +9,10 @@ const io = new Server(server);
 
 app.use(express.static(__dirname));
 
+app.get(['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'icons', 'apple-touch-icon.png'));
+});
+
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });

@@ -4,6 +4,18 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Block Shift — Minimalist Tabletop Strategy</title>
+  <meta name="theme-color" content="#f5f2eb"/>
+  <meta name="description" content="Minimalist tabletop strategy game — shift rows, rotate blocks, outmaneuver your rival to the opposite corner."/>
+  <link rel="manifest" href="./manifest.webmanifest"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="apple-mobile-web-app-title" content="Block Shift"/>
+  <meta property="og:title" content="Block Shift"/>
+  <meta property="og:description" content="Shift rows, rotate blocks, outmaneuver your rival to the opposite corner."/>
+  <meta property="og:image" content="https://block-shift.onrender.com/icons/icon-512.png"/>
+  <link rel="icon" href="./logo.svg" type="image/svg+xml"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -14,11 +26,7 @@
     <!-- LOBBY VIEW -->
     <main id="lobby" class="lobby-card">
       <header class="lobby-header">
-        <div class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span></span><span class="accent-a"></span><span></span>
-          <span></span><span></span><span class="accent-b"></span>
-        </div>
+        <img class="brand-logo" src="logo.svg" alt="Block Shift" width="56" height="56"/>
         <h1>Block Shift</h1>
         <p class="subtitle">Shift rows, rotate blocks, outmaneuver your rival to the opposite corner.</p>
       </header>
@@ -73,6 +81,7 @@
         <div class="topbar-left">
           <button id="backToLobby" class="icon-btn" title="Back to Lobby" aria-label="Back to Lobby">←</button>
           <div class="topbar-title">
+            <img class="topbar-logo" src="logo.svg" alt="" width="28" height="28" aria-hidden="true"/>
             <span class="title-sm">Block Shift</span>
             <button id="roomBadge" class="room-badge" title="Click to copy room code">
               <span id="roomLabel">-</span>

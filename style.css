@@ -193,29 +193,12 @@ button:disabled {
   margin-bottom: 26px;
 }
 
-.brand-mark {
-  width: 44px;
-  height: 44px;
+.brand-logo {
+  width: 56px;
+  height: 56px;
   margin: 0 auto 14px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 5px;
-  background: var(--tray);
-  border-radius: 11px;
-}
-
-.brand-mark span {
-  background: var(--block-bg);
-  border-radius: 3px;
-}
-
-.brand-mark span.accent-a {
-  background: var(--a-main);
-}
-
-.brand-mark span.accent-b {
-  background: var(--b-main);
+  display: block;
+  filter: drop-shadow(0 3px 8px rgba(31, 35, 40, 0.08));
 }
 
 .lobby-header h1 {
@@ -404,7 +387,14 @@ button:disabled {
 .topbar-title {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.topbar-logo {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .title-sm {
