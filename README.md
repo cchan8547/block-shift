@@ -3,9 +3,9 @@
 A minimalist tabletop strategy game built with Node.js, Express, Socket.io, and vanilla JavaScript — playable solo against an AI strategist, locally with a friend, or online in real time.
 
 ### 🎮 Play Online Now
-👉 **[https://block-shift.onrender.com](https://block-shift.onrender.com)**
+👉 **[https://cchan8547.github.io/block-shift/](https://cchan8547.github.io/block-shift/)**
 
-*(Hosted on Render's free tier — if the server has been idle, the first load may take ~30–50 seconds to wake up.)*
+*(Hosted on GitHub Pages — instant load for Solo vs AI and Local 2-Player modes.)*
 
 ---
 
@@ -56,7 +56,7 @@ A minimalist tabletop strategy game built with Node.js, Express, Socket.io, and 
 ## Run Locally
 
 ```bash
-git clone https://github.com/HC1125-git/block-shift.git
+git clone https://github.com/cchan8547/block-shift.git
 cd block-shift
 npm install
 npm start

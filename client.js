@@ -1,4 +1,49 @@
-const socket = io();
+const isStaticHost = window.location.hostname.endsWith('.github.io') || typeof io !== 'function';
+const socket = isStaticHost ? null : io();
+let localAiTimer = null;
+
+function clearLocalAiTimer() {
+  if (localAiTimer) {
+    clearTimeout(localAiTimer);
+    localAiTimer = null;
+  }
+}
+
+function scheduleLocalAiMove(hadCrash) {
+  if (!state || state.mode !== 'ai' || state.gameOver || state.currentPlayer !== 'B') return;
+  clearLocalAiTimer();
+  const delay = hadCrash ? 1450 : 850;
+  localAiTimer = setTimeout(() => {
+    localAiTimer = null;
+    if (!state || state.gameOver || state.currentPlayer !== 'B') return;
+    const next = window.BlockShiftEngine.cloneState(state);
+    const move = window.BlockShiftEngine.chooseAIMove(next);
+    if (!move) return;
+    const result = window.BlockShiftEngine.executeMove(next, move.type, move.value, 'B');
+    if (!result) return;
+    render(next, {
+      type: move.type,
+      value: move.value,
+      player: 'B',
+      crashInfo: result.crashInfo
+    });
+  }, delay);
+}
+
+function startLocalGame(mode, aiDifficulty = 'normal') {
+  clearLocalAiTimer();
+  const st = window.BlockShiftEngine.defaultState(mode, aiDifficulty);
+  enterGame({
+    roomCode: mode === 'ai' ? 'AI' : 'LOCAL',
+    player: 'A',
+    state: st
+  });
+}
+
+function restartLocalGame() {
+  if (!state) return;
+  startLocalGame(state.mode, state.aiDifficulty || 'normal');
+}
 
 // DOM elements
 const lobby = document.getElementById('lobby');
@@ -678,7 +723,8 @@ function enterGame(res) {
 
 function returnToLobby() {
   sound.click();
-  socket.emit('leave-room');
+  clearLocalAiTimer();
+  if (socket) socket.emit('leave-room');
   currentRoom = null;
   myPlayer = null;
   state = null;
@@ -721,6 +767,26 @@ function previewShift(dir) {
 function sendMove(type, value) {
   if (!canControl(state)) return;
   clearPreview();
+  if (!socket) {
+    const activePlayer = state.mode === 'local' ? state.currentPlayer : myPlayer;
+    const next = window.BlockShiftEngine.cloneState(state);
+    const result = window.BlockShiftEngine.executeMove(next, type, value, activePlayer);
+    if (!result) {
+      sound.invalid();
+      statusEl.textContent = 'Cannot push past board edge.';
+      return;
+    }
+    render(next, {
+      type,
+      value,
+      player: activePlayer,
+      crashInfo: result.crashInfo
+    });
+    if (next.mode === 'ai' && !next.gameOver) {
+      scheduleLocalAiMove(Boolean(result.crashInfo));
+    }
+    return;
+  }
   socket.emit('move', { type, value }, res => {
     if (!res?.ok) {
       sound.invalid();
@@ -741,6 +807,10 @@ document.querySelectorAll('.pill[data-diff]').forEach(pill => {
 
 aiModeBtn.addEventListener('click', () => {
   sound.click();
+  if (!socket) {
+    startLocalGame('ai', selectedDifficulty);
+    return;
+  }
   socket.emit('create-room', { mode: 'ai', aiDifficulty: selectedDifficulty }, res => {
     if (!res?.ok) return;
     enterGame(res);
@@ -749,13 +819,25 @@ aiModeBtn.addEventListener('click', () => {
 
 localModeBtn.addEventListener('click', () => {
   sound.click();
+  if (!socket) {
+    startLocalGame('local');
+    return;
+  }
   socket.emit('create-room', { mode: 'local' }, res => {
     if (!res?.ok) return;
     enterGame(res);
   });
 });
 
+if (isStaticHost) {
+  const divider = document.querySelector('.divider');
+  const onlinePanel = document.querySelector('.online-panel');
+  if (divider) divider.classList.add('hidden');
+  if (onlinePanel) onlinePanel.classList.add('hidden');
+}
+
 createRoomBtn.addEventListener('click', () => {
+  if (!socket) return;
   sound.click();
   socket.emit('create-room', { mode: 'online' }, res => {
     if (!res?.ok) return;
@@ -764,6 +846,7 @@ createRoomBtn.addEventListener('click', () => {
 });
 
 function attemptJoin() {
+  if (!socket) return;
   const code = roomCodeInput.value.trim().toUpperCase();
   if (!code) {
     lobbyInfo.textContent = 'Please enter a 6-character room code.';
@@ -807,12 +890,14 @@ document.querySelectorAll('[data-rot]').forEach(btn => {
 
 restartBtn.addEventListener('click', () => {
   sound.click();
-  socket.emit('restart');
+  if (!socket) restartLocalGame();
+  else socket.emit('restart');
 });
 
 gameOverRestartBtn.addEventListener('click', () => {
   sound.click();
-  socket.emit('restart');
+  if (!socket) restartLocalGame();
+  else socket.emit('restart');
 });
 
 backToLobbyBtn.addEventListener('click', returnToLobby);
@@ -871,15 +956,17 @@ window.addEventListener('resize', () => {
   }, 120);
 });
 
-// Socket listeners
-socket.on('room-data', payload => {
-  if (!payload || payload.roomCode !== currentRoom) return;
-  render(payload.state, payload.lastMove);
-});
+// Socket listeners (only when running on Node.js multiplayer server)
+if (socket) {
+  socket.on('room-data', payload => {
+    if (!payload || payload.roomCode !== currentRoom) return;
+    render(payload.state, payload.lastMove);
+  });
 
-socket.on('opponent-left', payload => {
-  if (!payload || payload.roomCode !== currentRoom || !state) return;
-  state.playerCount = payload.playerCount;
-  updateUI(state);
-  statusEl.textContent = 'Opponent disconnected. Waiting for someone to rejoin...';
-});
+  socket.on('opponent-left', payload => {
+    if (!payload || payload.roomCode !== currentRoom || !state) return;
+    state.playerCount = payload.playerCount;
+    updateUI(state);
+    statusEl.textContent = 'Opponent disconnected. Waiting for someone to rejoin...';
+  });
+}
