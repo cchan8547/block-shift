@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Block Shift — Minimalist Tabletop Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LOBBY VIEW -->
+    <main id="lobby" class="lobby-card">
+      <header class="lobby-header">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <span></span><span class="accent-a"></span><span></span>
+          <span></span><span></span><span class="accent-b"></span>
+        </div>
+        <h1>Block Shift</h1>
+        <p class="subtitle">Shift rows, rotate blocks, outmaneuver your rival to the opposite corner.</p>
+      </header>
+
+      <section class="mode-section">
+        <!-- Single Player vs AI -->
+        <div class="mode-card featured">
+          <div class="mode-card-top">
+            <div>
+              <h2>vs AI Bot</h2>
+              <p>Challenge the built-in strategist solo</p>
+            </div>
+            <div class="difficulty-pills" role="group" aria-label="AI Difficulty">
+              <button type="button" class="pill" data-diff="easy">Easy</button>
+              <button type="button" class="pill active" data-diff="normal">Normal</button>
+              <button type="button" class="pill" data-diff="hard">Hard</button>
+            </div>
+          </div>
+          <button id="aiMode" class="btn btn-primary full-width">Play Solo vs AI</button>
+        </div>
+
+        <!-- Local 2-Player -->
+        <button id="localMode" class="btn btn-secondary full-width mode-btn">
+          <span class="btn-title">Local 2-Player</span>
+          <span class="btn-desc">Pass &amp; play on one device</span>
+        </button>
+
+        <div class="divider"><span>Online Multiplayer</span></div>
+
+        <!-- Online Multiplayer -->
+        <div class="online-panel">
+          <button id="createRoom" class="btn btn-outline full-width">Create Online Room</button>
+          <div class="join-row">
+            <input id="roomCode" type="text" placeholder="ROOM CODE" maxlength="6" autocomplete="off" spellcheck="false"/>
+            <button id="joinRoom" class="btn btn-dark">Join</button>
+          </div>
+        </div>
+      </section>
+
+      <p id="lobbyInfo" class="lobby-info" role="status" aria-live="polite"></p>
+
+      <footer class="lobby-footer">
+        <button id="lobbyRulesBtn" type="button" class="text-link">How to Play</button>
+        <span class="dot">·</span>
+        <button id="lobbySoundBtn" type="button" class="text-link">Sound: On</button>
+      </footer>
+    </main>
+
+    <!-- GAME VIEW -->
+    <main id="game" class="game-layout hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="backToLobby" class="icon-btn" title="Back to Lobby" aria-label="Back to Lobby">←</button>
+          <div class="topbar-title">
+            <span class="title-sm">Block Shift</span>
+            <button id="roomBadge" class="room-badge" title="Click to copy room code">
+              <span id="roomLabel">-</span>
+              <span class="copy-hint" id="copyHint">Copy</span>
+            </button>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="turn-pill">Turn <b id="turnLabel">1</b></div>
+          <button id="soundToggle" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+          <button id="rulesBtn" class="icon-btn" title="How to Play" aria-label="How to Play">?</button>
+        </div>
+      </header>
+
+      <div class="game-content">
+        <!-- Left / Center: Tabletop Board -->
+        <section class="board-stage">
+          <div class="players-strip">
+            <div id="cardA" class="player-card active-a">
+              <div class="mini-token a">A</div>
+              <div class="player-meta">
+                <span class="player-name" id="nameA">Player A</span>
+                <span class="player-goal">Goal: Top-Left ↖</span>
+              </div>
+              <span class="turn-dot" aria-hidden="true"></span>
+            </div>
+
+            <div id="cardB" class="player-card">
+              <div class="mini-token b">B</div>
+              <div class="player-meta">
+                <span class="player-name" id="nameB">Player B</span>
+                <span class="player-goal">Goal: Bottom-Right ↘</span>
+              </div>
+              <span class="turn-dot" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="board-frame">
+            <div id="board" aria-label="Block Shift Game Board"></div>
+          </div>
+
+          <div id="status" class="status-banner" role="status" aria-live="polite">Your turn</div>
+        </section>
+
+        <!-- Right / Bottom: Tactile Controls -->
+        <aside class="controls-card">
+          <div class="control-group">
+            <div class="control-label">
+              <span>Shift Block</span>
+              <span class="kbd-hint">W A S D / Arrows</span>
+            </div>
+            <div class="ctrl-dpad">
+              <div class="ctrl-row">
+                <div class="ctrl-spacer"></div>
+                <button class="ctrl-btn" data-dir="up" aria-label="Shift Up">
+                  <span class="arrow">↑</span>
+                  <span class="key-cap">W</span>
+                </button>
+                <div class="ctrl-spacer"></div>
+              </div>
+              <div class="ctrl-row">
+                <button class="ctrl-btn" data-dir="left" aria-label="Shift Left">
+                  <span class="arrow">←</span>
+                  <span class="key-cap">A</span>
+                </button>
+                <button class="ctrl-btn" data-dir="down" aria-label="Shift Down">
+                  <span class="arrow">↓</span>
+                  <span class="key-cap">S</span>
+                </button>
+                <button class="ctrl-btn" data-dir="right" aria-label="Shift Right">
+                  <span class="arrow">→</span>
+                  <span class="key-cap">D</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Rotate 90°</span>
+              <span class="kbd-hint">Q / E</span>
+            </div>
+            <div class="ctrl-rotate">
+              <button class="ctrl-btn rot-btn" data-rot="ccw" aria-label="Rotate Counter-Clockwise">
+                <span class="arrow">↺</span>
+                <span class="key-cap">Q</span>
+              </button>
+              <button class="ctrl-btn rot-btn" data-rot="cw" aria-label="Rotate Clockwise">
+                <span class="arrow">↻</span>
+                <span class="key-cap">E</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-actions">
+            <button id="restartBtn" class="btn btn-outline full-width">Restart Match</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- GAME OVER MODAL -->
+  <div id="gameOverOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+    <div class="modal-card game-over-card">
+      <div id="gameOverBadge" class="winner-badge">🏆</div>
+      <h2 id="gameOverTitle">Victory!</h2>
+      <p id="gameOverSub" class="modal-sub">Player A reached the goal.</p>
+      <div class="modal-actions">
+        <button id="gameOverRestart" class="btn btn-primary full-width">Play Again</button>
+        <button id="gameOverLobby" class="btn btn-outline full-width">Back to Lobby</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RULES MODAL -->
+  <div id="rulesOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-card rules-card">
+      <div class="modal-header">
+        <h2 id="rulesTitle">How to Play</h2>
+        <button id="closeRules" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <ul class="rules-list">
+        <li>
+          <span class="rule-icon">🎯</span>
+          <div>
+            <strong>Race to the Opposite Corner</strong>
+            <p><b>Player A</b> starts at bottom-right and wins at <b>top-left</b>. <b>Player B</b> starts at top-left and wins at <b>bottom-right</b>.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-icon">↔️</span>
+          <div>
+            <strong>Shift or Rotate Each Turn</strong>
+            <p>Either <b>push</b> your 3×3 block forward (pushing only blocks ahead of you, while the front block fills the space you left behind), or <b>rotate</b> your current 3×3 block 90°.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-icon">💥</span>
+          <div>
+            <strong>Knock Back Your Rival</strong>
+            <p>If your move lands you directly adjacent (up/down/left/right) to your opponent, they get knocked back to their starting corner!</p>
+          </div>
+        </li>
+      </ul>
+      <button id="rulesGotIt" class="btn btn-primary full-width">Got It</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
