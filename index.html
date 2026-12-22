@@ -4,6 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Block Shift — Minimalist Tabletop Strategy</title>
+  <meta name="theme-color" content="#f5f2eb"/>
+  <link rel="icon" href="logo.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="logo.svg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -14,11 +17,7 @@
     <!-- LOBBY VIEW -->
     <main id="lobby" class="lobby-card">
       <header class="lobby-header">
-        <div class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span>
-          <span></span><span class="accent-a"></span><span></span>
-          <span></span><span></span><span class="accent-b"></span>
-        </div>
+        <img class="brand-logo" src="logo.svg" alt="Block Shift" width="56" height="56"/>
         <h1>Block Shift</h1>
         <p class="subtitle">Shift rows, rotate blocks, outmaneuver your rival to the opposite corner.</p>
       </header>
@@ -73,6 +72,7 @@
         <div class="topbar-left">
           <button id="backToLobby" class="icon-btn" title="Back to Lobby" aria-label="Back to Lobby">←</button>
           <div class="topbar-title">
+            <img class="topbar-logo" src="logo.svg" alt="" width="28" height="28" aria-hidden="true"/>
             <span class="title-sm">Block Shift</span>
             <button id="roomBadge" class="room-badge" title="Click to copy room code">
               <span id="roomLabel">-</span>

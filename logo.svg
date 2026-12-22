@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Tabletop Tray -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="#d5ccb9"/>
+  <rect x="16" y="16" width="480" height="472" rx="108" fill="#e4ddd0"/>
+  <rect x="34" y="34" width="444" height="436" rx="92" fill="#ddd4c3"/>
+
+  <!-- Row 1 (Top): Teal Player B at Top-Left + 2 Ceramic Blocks -->
+  <rect x="72" y="84" width="102" height="102" rx="22" fill="#134e52"/>
+  <rect x="72" y="76" width="102" height="102" rx="22" fill="#1d6f73"/>
+  <circle cx="123" cy="127" r="24" fill="#fcfbf8"/>
+  <circle cx="123" cy="127" r="11" fill="#1d6f73"/>
+
+  <rect x="196" y="84" width="102" height="102" rx="22" fill="#cbc1ae"/>
+  <rect x="196" y="76" width="102" height="102" rx="22" fill="#fcfbf8"/>
+
+  <rect x="320" y="84" width="102" height="102" rx="22" fill="#cbc1ae"/>
+  <rect x="320" y="76" width="102" height="102" rx="22" fill="#fcfbf8"/>
+
+  <!-- Row 2 (Middle - Actively Shifting Right) -->
+  <path d="M58 234 L76 251 L58 268" fill="none" stroke="#9e9585" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="98" y="210" width="102" height="102" rx="22" fill="#bfb49f"/>
+  <rect x="98" y="200" width="102" height="102" rx="22" fill="#ffffff"/>
+
+  <rect x="222" y="210" width="102" height="102" rx="22" fill="#bfb49f"/>
+  <rect x="222" y="200" width="102" height="102" rx="22" fill="#ffffff"/>
+  <path d="M251 251 H295 M279 233 L297 251 L279 269" fill="none" stroke="#1f2328" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="346" y="210" width="102" height="102" rx="22" fill="#bfb49f"/>
+  <rect x="346" y="200" width="102" height="102" rx="22" fill="#ffffff"/>
+
+  <!-- Row 3 (Bottom): 2 Ceramic Blocks + Terracotta Player A at Bottom-Right -->
+  <rect x="72" y="334" width="102" height="102" rx="22" fill="#cbc1ae"/>
+  <rect x="72" y="326" width="102" height="102" rx="22" fill="#fcfbf8"/>
+
+  <rect x="196" y="334" width="102" height="102" rx="22" fill="#cbc1ae"/>
+  <rect x="196" y="326" width="102" height="102" rx="22" fill="#fcfbf8"/>
+
+  <rect x="320" y="334" width="102" height="102" rx="22" fill="#b34323"/>
+  <rect x="320" y="326" width="102" height="102" rx="22" fill="#d95d39"/>
+  <circle cx="371" cy="377" r="24" fill="#fcfbf8"/>
+  <circle cx="371" cy="377" r="11" fill="#d95d39"/>
+</svg>
